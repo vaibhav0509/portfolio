@@ -52,7 +52,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+      <script src="https://journey-agentserver-production.up.railway.app/widget.js" data-api="https://journey-agentserver-production.up.railway.app" data-agent="demo" async></script>
+      </body>
     </html>
   );
 }
