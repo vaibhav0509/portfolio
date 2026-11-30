@@ -26,6 +26,8 @@ This is the source code for **[vaibhavmishra.dev](https://vaibhavmishra.dev)** �
 
 Instead of telling you I care about details, every section of the site demonstrates it: a friendly mascot walks along the page as you scroll, hero text reveals letter-by-letter, skill cards tilt in 3D, magnetic buttons follow your cursor, and a real drag-and-drop editor lives inside the page for you to play with.
 
+It also runs **[Journey Agent](#-journey-agent--live-on-this-site)**, an AI assistant I built from scratch. Ask it how to do something on the site and it shows you, on the page itself.
+
 > **No framework templates. No drag-and-drop builders. Just thoughtful code.**
 
 ---
@@ -93,6 +95,71 @@ Every CTA pulls toward the cursor on hover with spring physics. Reset smoothly o
 
 ---
 
+## 🧭 Journey Agent — live on this site
+
+The chat button in the corner of the site is **[Journey Agent](https://github.com/vaibhav0509/Journey-AGENT)**: an assistant any website can add with one script tag. Instead of answering "how do I…?" with a wall of text, it offers a walkthrough, moves a cursor to the right button, highlights it and explains each step.
+
+```html
+<script src="https://journey-agentserver-production.up.railway.app/widget.js"
+        data-api="https://journey-agentserver-production.up.railway.app"
+        data-agent="vaibhav" async></script>
+```
+
+On this site it can walk you to the contact section, through my work, or into the editor demo. The **Journey Agent** card in the Work section also has a "Try a walkthrough on this page" button that hands off to it.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 💬 Chat widget
+- Answers questions with an LLM, streamed as it types
+- Offers a walkthrough when one fits the question; it never starts one without a click
+- **Show me** points and narrates; **Do it for me** clicks through, but never sends, deletes or pays
+- Walkthroughs survive page changes and resume where they stopped
+- Zero third-party dependencies, about 30 KB (11 KB gzipped)
+
+</td>
+<td width="50%" valign="top">
+
+### 🛠 Dashboard
+- Email and Google sign-in, one workspace per account
+- **Walkthroughs**: recorded in a live browser inside the dashboard, then tested before saving
+- **Knowledge**: add text, PDF/TXT/Markdown files or web pages; answers cite their sources
+- **Design**: 8 chat-button styles (icon, typing bubble, robot, text button, energy / fire / lightning / nebula orbs), 4 animations, colours, layout, greeting
+- **Monitor**: live chats and walkthrough progress
+- **Settings**: instructions, allowed domains, limits and a kill switch
+- Test chat to try the agent before it goes live
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧠 Knowledge base (RAG)
+Documents are split into passages and embedded through the LLM provider's API, then stored in Postgres with **pgvector**. Each question runs a hybrid search (vector + full-text, merged with reciprocal rank fusion), and the top passages go to the model as data, with `[1]`-style citations shown as sources under the reply.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔒 Safety built in
+- Every text rendered with `textContent`, never `innerHTML`
+- Destructive steps are never performed, in any mode
+- Never types into password or payment fields
+- Origin checks, rate limits and body limits on every public endpoint
+- The recording browser can't reach private or internal addresses
+
+</td>
+</tr>
+</table>
+
+| | |
+|---|---|
+| **Stack** | TypeScript, Node, React + Vite (dashboard), Playwright, Neon Postgres + pgvector, Better Auth |
+| **Hosting** | Railway (API, widget, dashboard and recording browser in one Docker image) |
+| **Size** | ~7,800 lines of source, 71 automated tests (46 unit + 25 end-to-end) |
+
+---
+
 ## 🏗 Architecture
 
 ```mermaid
@@ -105,6 +172,9 @@ graph TD
     B --> G[About]
     B --> H[Skills<br/>3D tilt cards]
     B --> I[Work<br/>AI Studio timeline]
+    I --> N[JourneyAgentCard<br/>try a walkthrough]
+    A --> O[Journey Agent widget<br/>script tag]
+    N -.starts.-> O
     B --> J[EditorDemo<br/>drag and drop]
     B --> K[Craft<br/>principles]
     B --> L[Contact]
@@ -112,6 +182,7 @@ graph TD
 
     style E fill:#4f6ef7,color:#fff
     style J fill:#4f6ef7,color:#fff
+    style O fill:#e89a00,color:#fff
     style C fill:#1f2937,color:#fff
     style D fill:#1f2937,color:#fff
 ```
@@ -140,7 +211,7 @@ graph TD
 ```
 portfolio/
 ├── app/
-│   ├── layout.tsx          # SEO meta, fonts, Inter + JetBrains Mono
+│   ├── layout.tsx          # SEO meta, fonts, Journey Agent script tag
 │   ├── page.tsx            # Composes all sections
 │   └── globals.css         # Tailwind + global styles
 │
@@ -153,6 +224,7 @@ portfolio/
 │   ├── About.tsx           # Story + animated counters
 │   ├── Skills.tsx          # 3D-tilt skill cards
 │   ├── Work.tsx            # AI Studio journey timeline
+│   ├── JourneyAgentCard.tsx # Journey Agent project card + "try a walkthrough"
 │   ├── EditorDemo.tsx      # Drag-and-drop editor (Reorder.Group)
 │   ├── Craft.tsx           # Engineering principles + marquee BG
 │   ├── Contact.tsx         # Big social cards + magnetic CTA
@@ -248,7 +320,7 @@ I'm not actively job-hunting. I'm not pitching anything. This site exists becaus
 
 > Five years of writing UIs. Six months of learning how AI engines actually work. This is what came out of both.
 
-The site features one of those AI projects — [**AI Studio**](https://github.com/vaibhav0509/RAG-Assistant) — as a six-month journey timeline. Built from the perspective of a frontend dev who refused to treat AI as a black box.
+The site features two of those AI projects. [**AI Studio**](https://github.com/vaibhav0509/RAG-Assistant) appears as a six-month journey timeline, built from the perspective of a frontend dev who refused to treat AI as a black box. [**Journey Agent**](https://github.com/vaibhav0509/Journey-AGENT) isn't just described; it runs on the site, so you can try it.
 
 ---
 

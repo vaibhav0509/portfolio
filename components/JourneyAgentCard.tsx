@@ -4,13 +4,13 @@ import { MousePointer2, Sparkles } from "lucide-react";
 
 // Numbers measured from the journey-agent repo on 30 Nov 2026 (source lines, unit + e2e tests, built widget file).
 const HIGHLIGHTS = [
-  { label: "Lines of code", value: "~6,900" },
-  { label: "Automated tests", value: "62" },
-  { label: "Widget size", value: "27 KB" },
+  { label: "Lines of code", value: "~7,800" },
+  { label: "Automated tests", value: "71" },
+  { label: "Widget size", value: "30 KB" },
   { label: "Widget dependencies", value: "0" },
 ];
 
-const STACK = ["TypeScript", "Node", "React", "Playwright", "Postgres", "Better Auth"];
+const STACK = ["TypeScript", "Node", "React", "Playwright", "Postgres", "pgvector", "Better Auth"];
 
 const FEATURES = [
   "Answers in a chat, then offers a walkthrough when one fits the question",
