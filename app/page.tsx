@@ -8,14 +8,14 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Spotlight } from "@/components/Spotlight";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { Mascot } from "@/components/Mascot";
+// import { Mascot } from "@/components/Mascot";
 
 export default function Home() {
   return (
     <>
       <Spotlight />
       <ScrollProgress />
-      <Mascot />
+      {/* <Mascot /> */}
       <main className="relative">
         <Hero />
         <About />
