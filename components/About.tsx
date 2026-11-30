@@ -69,9 +69,9 @@ export function About() {
               benefits from.
             </p>
             <p>
-              These days I&apos;m extending that craft into AI — building backends,
-              wiring vector databases, learning how the magic actually works
-              under the hood.
+              These days I&apos;m taking that craft into AI: a RAG playground built
+              from scratch, and Journey Agent, an assistant that shows visitors
+              around a site step by step instead of just telling them.
             </p>
           </motion.div>
 

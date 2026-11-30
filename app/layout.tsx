@@ -17,7 +17,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Vaibhav Mishra — Frontend Engineer",
   description:
-    "Frontend engineer with 5 years of experience building products users actually enjoy using. Currently exploring AI engineering.",
+    "Frontend engineer with 5 years of experience building products users actually enjoy using. Now building AI products, like Journey Agent and AI Studio.",
   keywords: [
     "Vaibhav Mishra",
     "frontend engineer",

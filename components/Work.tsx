@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
+import { JourneyAgentCard } from "./JourneyAgentCard";
 
 const TIMELINE = [
   {
@@ -68,9 +69,11 @@ export function Work() {
           transition={{ duration: 0.6 }}
           className="text-3xl sm:text-5xl font-black text-gray-900 leading-[1.1] max-w-3xl"
         >
-          Six months of learning AI,<br />
-          <span className="text-gray-400">told as a timeline.</span>
+          Two AI products,<br />
+          <span className="text-gray-400">built from scratch.</span>
         </motion.h2>
+
+        <JourneyAgentCard />
 
         {/* Project card */}
         <motion.div
@@ -78,7 +81,7 @@ export function Work() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-14 relative group rounded-3xl overflow-hidden border border-gray-200 bg-gradient-to-br from-gray-50 via-white to-brand-50/30"
+          className="mt-8 relative group rounded-3xl overflow-hidden border border-gray-200 bg-gradient-to-br from-gray-50 via-white to-brand-50/30"
         >
           <div className="p-8 sm:p-12">
             <div className="flex items-start justify-between gap-6 flex-wrap">
@@ -133,7 +136,7 @@ export function Work() {
             viewport={{ once: true }}
             className="text-xs font-mono tracking-widest text-gray-400 uppercase mb-10"
           >
-            The journey →
+            How AI Studio came together →
           </motion.p>
 
           <div className="relative">

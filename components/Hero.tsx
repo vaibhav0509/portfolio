@@ -91,7 +91,7 @@ export function Hero() {
           </p>
           <p className="mt-3 text-base text-gray-500 leading-relaxed">
             <TextReveal delay={1.8}>
-              Currently exploring AI engineering — turning my curiosity into real systems.
+              Now building AI products end to end — like the assistant in the corner of this page.
             </TextReveal>
           </p>
         </motion.div>
