@@ -4,9 +4,9 @@ import { MousePointer2, Sparkles } from "lucide-react";
 
 // Numbers measured from the journey-agent repo on 30 Nov 2026 (source lines, unit + e2e tests, built widget file).
 const HIGHLIGHTS = [
-  { label: "Lines of code", value: "~7,800" },
-  { label: "Automated tests", value: "71" },
-  { label: "Widget size", value: "30 KB" },
+  { label: "Lines of code", value: "~8,000" },
+  { label: "Automated tests", value: "72" },
+  { label: "Widget size", value: "33 KB" },
   { label: "Widget dependencies", value: "0" },
 ];
 
@@ -17,6 +17,7 @@ const FEATURES = [
   "Moves a cursor to the right button, highlights it and narrates each step",
   "“Do it for me” clicks through, but never sends, deletes or pays for you",
   "Walkthroughs are recorded in a live browser inside the dashboard",
+  "Talk to it: ask by voice and hear the answer read aloud",
 ];
 
 declare global {

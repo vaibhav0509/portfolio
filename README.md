@@ -116,7 +116,8 @@ On this site it can walk you to the contact section, through my work, or into th
 - Offers a walkthrough when one fits the question; it never starts one without a click
 - **Show me** points and narrates; **Do it for me** clicks through, but never sends, deletes or pays
 - Walkthroughs survive page changes and resume where they stopped
-- Zero third-party dependencies, about 30 KB (11 KB gzipped)
+- 🎙️ **Voice**: speak your question and hear the reply, using the browser's own speech (no audio leaves the browser for our server, no cost)
+- Zero third-party dependencies, about 33 KB (12 KB gzipped)
 
 </td>
 <td width="50%" valign="top">
@@ -125,6 +126,7 @@ On this site it can walk you to the contact section, through my work, or into th
 - Email and Google sign-in, one workspace per account
 - **Walkthroughs**: recorded in a live browser inside the dashboard, then tested before saving
 - **Knowledge**: add text, PDF/TXT/Markdown files or web pages; answers cite their sources
+- **Conversation**: opening messages, suggested questions, a get-started checklist and the Voice switch
 - **Design**: 8 chat-button styles (icon, typing bubble, robot, text button, energy / fire / lightning / nebula orbs), 4 animations, colours, layout, greeting
 - **Monitor**: live chats and walkthrough progress
 - **Settings**: instructions, allowed domains, limits and a kill switch
@@ -156,7 +158,7 @@ Documents are split into passages and embedded through the LLM provider's API, t
 |---|---|
 | **Stack** | TypeScript, Node, React + Vite (dashboard), Playwright, Neon Postgres + pgvector, Better Auth |
 | **Hosting** | Railway (API, widget, dashboard and recording browser in one Docker image) |
-| **Size** | ~7,800 lines of source, 71 automated tests (46 unit + 25 end-to-end) |
+| **Size** | ~8,000 lines of source, 72 automated tests (46 unit + 26 end-to-end) |
 
 ---
 
