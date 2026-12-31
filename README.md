@@ -1,17 +1,17 @@
 <div align="center">
 
 <!-- ── Animated header banner ─────────────────────────────────────── -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Vaibhav%20Mishra&fontSize=52&fontAlignY=38&fontColor=ffffff&desc=Frontend%20Engineer%20%C2%B7%20Building%20with%20AI&descSize=16&descAlignY=58&animation=fadeIn" width="100%" alt="banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Vaibhav%20Mishra&fontSize=52&fontAlignY=38&fontColor=ffffff&desc=Frontend%20and%20AI%20Engineer&descSize=16&descAlignY=58&animation=fadeIn" width="100%" alt="banner"/>
 
 <!-- ── Typing intro ───────────────────────────────────────────────── -->
-<a href="https://vaibhavmishra.dev">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&pause=1000&color=4F6EF7&center=true&vCenter=true&random=false&width=620&lines=I+make+interfaces+that+feel+right.;5+years+of+frontend+craft.;Recently+obsessed+with+AI+engineering.;Welcome+to+my+portfolio." alt="typing"/>
+<a href="https://www.vaibhav0509.com">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&pause=1000&color=4F6EF7&center=true&vCenter=true&random=false&width=620&lines=I+build+interfaces.;And+the+intelligence+behind+them." alt="typing"/>
 </a>
 
 <br/>
 
 <!-- ── Quick links ────────────────────────────────────────────────── -->
-[![Live Site](https://img.shields.io/badge/Live%20Site-vaibhavmishra.dev-4F6EF7?style=for-the-badge&logo=vercel&logoColor=white)](https://vaibhavmishra.dev)
+[![Live Site](https://img.shields.io/badge/Live%20Site-vaibhav0509.com-4F6EF7?style=for-the-badge&logo=vercel&logoColor=white)](https://www.vaibhav0509.com)
 [![Email](https://img.shields.io/badge/Email-vaibhav.mishra0509-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vaibhav.mishra0509@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vaibhav-mishra0509/)
 [![GitHub](https://img.shields.io/badge/GitHub-vaibhav0509-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vaibhav0509)
@@ -22,76 +22,19 @@
 
 ## ✨ What is this?
 
-This is the source code for **[vaibhavmishra.dev](https://vaibhavmishra.dev)** — a personal portfolio site built to showcase 5 years of frontend craft *and* an ongoing journey into AI engineering.
+The source of **[www.vaibhav0509.com](https://www.vaibhav0509.com)**: my work on frontend architecture, AI agents and developer tools, with three products you can open or try.
 
-Instead of telling you I care about details, every section of the site demonstrates it: a friendly mascot walks along the page as you scroll, hero text reveals letter-by-letter, skill cards tilt in 3D, magnetic buttons follow your cursor, and a real drag-and-drop editor lives inside the page for you to play with.
-
-It also runs **[Journey Agent](#-journey-agent--live-on-this-site)**, an AI assistant I built from scratch. Ask it how to do something on the site and it shows you, on the page itself.
-
-> **No framework templates. No drag-and-drop builders. Just thoughtful code.**
+- **[ChaosKraken](https://github.com/vaibhav0509/ChaosKraken)**: a terminal workspace for running, observing and coordinating coding agents.
+- **[Journey Agent](https://github.com/vaibhav0509/Journey-AGENT)**: an assistant that shows visitors around a website. It runs on this site.
+- **[AI Studio](https://github.com/vaibhav0509/RAG-Assistant)**: a full-stack AI workspace built to learn AI engineering from scratch.
 
 ---
 
-## 🎨 Interactive Features
+## 🎛 How it behaves
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🤖 Walking mascot
-A friendly character with hair, arms, and legs that strolls along the **side gutters** of the page as you scroll. Click him for a random one-liner.
-
-- Walking animation with swinging limbs
-- Eyes track your cursor
-- Random blinks every 3–5 s
-- 13 rotating one-liners
-- Faces the direction he's walking
-- Smart speech bubble that flips sides
-
-</td>
-<td width="50%" valign="top">
-
-### 🧱 Drag-and-drop editor
-A live mini email-editor right on the page. Inspired by the enterprise editor I built before AI Studio.
-
-- Click blocks to add them
-- Drag the handle to reorder
-- Spring-physics on every move
-- Animated add / remove
-- Auto-save + sync indicator
-- Reset to defaults
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 💡 Spotlight cursor
-A soft brand-blue glow follows the mouse on desktop — mix-blend mode keeps it subtle on every section.
-
-</td>
-<td width="50%" valign="top">
-
-### 📊 Scroll progress
-A gradient bar at the very top of the page tracks how far you've scrolled. Spring-smoothed, animates in real time.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🎴 3D tilt cards
-Skill cards on the dark Skills section tilt in 3D based on cursor position. `preserve-3d` + spring transforms.
-
-</td>
-<td width="50%" valign="top">
-
-### 🧲 Magnetic buttons
-Every CTA pulls toward the cursor on hover with spring physics. Reset smoothly on mouse-leave.
-
-</td>
-</tr>
-</table>
+- **In-page links travel** instead of jumping. `lib/scroll.ts` picks 350 to 950 ms by distance, stops the moment the visitor scrolls, touches or presses a key, keeps Back and Forward working, and moves focus to the section's heading. Links stay plain anchors, so they work without JavaScript and open in new tabs.
+- **Reduced motion** turns off every animation and goes straight to the section.
+- **The editor** in the lab works by drag, touch and keyboard, and keeps your draft in the browser. It loads separately, so its drag-and-drop library doesn't delay the page.
 
 ---
 
@@ -117,7 +60,7 @@ On this site it can walk you to the contact section, through my work, or into th
 - **Show me** points and narrates; **Do it for me** clicks through, but never sends, deletes or pays
 - Walkthroughs survive page changes and resume where they stopped
 - 🎙️ **Voice**: speak your question and hear the reply, using the browser's own speech (no audio leaves the browser for our server, no cost)
-- Zero third-party dependencies, about 33 KB (12 KB gzipped)
+- Zero third-party dependencies, about 40 KB
 
 </td>
 <td width="50%" valign="top">
@@ -162,32 +105,25 @@ Documents are split into passages and embedded through the LLM provider's API, t
 
 ---
 
-## 🏗 Architecture
+## 🏗 Structure
 
-```mermaid
-graph TD
-    A[app/layout.tsx<br/>SEO + fonts + metadata] --> B[app/page.tsx]
-    B --> C[Spotlight<br/>cursor glow]
-    B --> D[ScrollProgress<br/>top bar]
-    B --> E[Mascot<br/>walking character]
-    B --> F[Hero<br/>name + tagline]
-    B --> G[About]
-    B --> H[Skills<br/>3D tilt cards]
-    B --> I[Work<br/>AI Studio timeline]
-    I --> N[JourneyAgentCard<br/>try a walkthrough]
-    A --> O[Journey Agent widget<br/>script tag]
-    N -.starts.-> O
-    B --> J[EditorDemo<br/>drag and drop]
-    B --> K[Craft<br/>principles]
-    B --> L[Contact]
-    B --> M[Footer]
-
-    style E fill:#4f6ef7,color:#fff
-    style J fill:#4f6ef7,color:#fff
-    style O fill:#e89a00,color:#fff
-    style C fill:#1f2937,color:#fff
-    style D fill:#1f2937,color:#fff
 ```
+app/
+  layout.tsx           Metadata, fonts, structured data, Journey Agent script tag
+  page.tsx             The order of the sections
+  globals.css          Base styles, buttons and all CSS motion
+components/
+  SiteBehavior.tsx     In-page links and section reveals, for the whole page
+  Header, Hero, Work, Experience, Lab, Capabilities, About, Contact, Footer
+  ChaosKraken, KrakenViews, JourneyAgentCard, TryWalkthrough, AiStudio, CaseStudy
+  EditorDemo.tsx       Drag-and-drop editor (the only section that uses Framer Motion)
+lib/scroll.ts          Scroll controller
+e2e/                   Browser tests
+```
+
+Colours are named in `tailwind.config.ts`.
+
+> **Changing markup?** Journey Agent's walkthroughs find elements by `a[href="#work"]`, `a[href="#contact"]`, the project headings, "Try a walkthrough on this page", "Heading", "untitled.draft" and "reset →". Header and footer links are written `/#work` so that the hero buttons stay the only match.
 
 ---
 
@@ -200,46 +136,11 @@ graph TD
 | **Framework** | ![Next.js](https://img.shields.io/badge/Next.js%2014-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React%2018-61DAFB?style=flat-square&logo=react&logoColor=black) |
 | **Language** | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) |
 | **Styling** | ![Tailwind](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) |
-| **Animation** | ![Framer Motion](https://img.shields.io/badge/Framer%20Motion-0055FF?style=flat-square&logo=framer&logoColor=white) |
+| **Animation** | CSS, and in the editor ![Framer Motion](https://img.shields.io/badge/Framer%20Motion-0055FF?style=flat-square&logo=framer&logoColor=white) |
 | **Icons** | ![Lucide](https://img.shields.io/badge/Lucide%20React-F56565?style=flat-square) |
 | **Hosting** | ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) |
 
 </div>
-
----
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── app/
-│   ├── layout.tsx          # SEO meta, fonts, Journey Agent script tag
-│   ├── page.tsx            # Composes all sections
-│   └── globals.css         # Tailwind + global styles
-│
-├── components/
-│   ├── Spotlight.tsx       # Cursor-following soft light
-│   ├── ScrollProgress.tsx  # Top gradient progress bar
-│   ├── Mascot.tsx          # Walking character with speech bubbles
-│   │
-│   ├── Hero.tsx            # Animated name + parallax + CTAs
-│   ├── About.tsx           # Story + animated counters
-│   ├── Skills.tsx          # 3D-tilt skill cards
-│   ├── Work.tsx            # AI Studio journey timeline
-│   ├── JourneyAgentCard.tsx # Journey Agent project card + "try a walkthrough"
-│   ├── EditorDemo.tsx      # Drag-and-drop editor (Reorder.Group)
-│   ├── Craft.tsx           # Engineering principles + marquee BG
-│   ├── Contact.tsx         # Big social cards + magnetic CTA
-│   ├── Footer.tsx          # Watermark name + status
-│   │
-│   ├── MagneticButton.tsx  # Cursor-magnetic wrapper
-│   ├── TextReveal.tsx      # Word/char entrance animations
-│   ├── Counter.tsx         # In-view animated number counters
-│   └── Marquee.tsx         # Infinite scrolling background text
-│
-├── tailwind.config.ts      # Custom brand color palette
-└── package.json
-```
 
 ---
 
@@ -262,67 +163,13 @@ npm run dev
 # Production build
 npm run build
 npm run start
+
+# Browser tests, against the production build
+npx playwright install chromium   # once
+npm run build && npm test
 ```
 
 > **Node 18+** required (Next.js 14).
-
----
-
-## 📐 Design Principles
-
-<details>
-<summary><b>Click to expand — 6 things I obsess about</b></summary>
-
-<br/>
-
-1. **Motion has meaning** — Animation is feedback, not decoration. Every transition answers "where did this come from?" or "what happens next?"
-2. **Empty states matter** — The first thing a new user sees is the empty state. If it's blank, you've already lost them.
-3. **Accessibility isn't optional** — Keyboard nav, screen reader labels, focus rings, `prefers-reduced-motion`. All of it. Always.
-4. **Performance is UX** — A janky 60fps button feels worse than a polished click. Profile before you ship.
-5. **Types are documentation** — If a TypeScript signature needs a comment to explain it, the signature is wrong.
-6. **Mobile is the default** — It's not "responsive design". It's "designing for the device most of your users actually use."
-
-</details>
-
-<details>
-<summary><b>Click to expand — Performance budget</b></summary>
-
-<br/>
-
-| Metric | Target | Actual |
-|---|---|---|
-| First Contentful Paint | < 1.5 s | ~0.8 s |
-| Largest Contentful Paint | < 2.5 s | ~1.4 s |
-| Cumulative Layout Shift | < 0.1 | 0 |
-| First Load JS | < 200 KB | ~155 KB |
-
-Static generation. No runtime API calls. Fonts subsetted. Images optimized.
-
-</details>
-
-<details>
-<summary><b>Click to expand — Accessibility checklist</b></summary>
-
-<br/>
-
-- ✅ Semantic HTML (`<section>`, `<nav>`, `<footer>`, headings in order)
-- ✅ Keyboard-navigable — every interactive element has a focus ring
-- ✅ ARIA labels on icon-only buttons (e.g. mascot)
-- ✅ `prefers-reduced-motion` honored (animations disabled in CSS)
-- ✅ Color contrast WCAG AA on all text
-- ✅ Mascot hidden on mobile (no side gutters)
-
-</details>
-
----
-
-## 🌱 The Story
-
-I'm not actively job-hunting. I'm not pitching anything. This site exists because I think the *best* way to demonstrate that you care about craft is to build something where every detail proves it.
-
-> Five years of writing UIs. Six months of learning how AI engines actually work. This is what came out of both.
-
-The site features two of those AI projects. [**AI Studio**](https://github.com/vaibhav0509/RAG-Assistant) appears as a six-month journey timeline, built from the perspective of a frontend dev who refused to treat AI as a black box. [**Journey Agent**](https://github.com/vaibhav0509/Journey-AGENT) isn't just described; it runs on the site, so you can try it.
 
 ---
 

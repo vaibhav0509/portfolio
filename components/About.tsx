@@ -1,103 +1,36 @@
-"use client";
-import { motion } from "framer-motion";
-import { Counter } from "./Counter";
+import { Section } from "./Section";
 
-const STATS = [
-  { value: 5, suffix: "+", label: "Years building frontends" },
-  { value: 50, suffix: "+", label: "Components shipped to production" },
-  { value: 12, suffix: "", label: "Cross-functional teams worked with" },
-  { value: 1, suffix: "", label: "Big AI obsession (current)" },
+const PRINCIPLES = [
+  { title: "Motion has meaning", body: "Every transition should answer “where did this come from?” or “what happens next?”" },
+  { title: "Accessibility isn't optional", body: "Keyboard, screen readers, focus, reduced motion. All of it, always." },
+  { title: "Performance is UX", body: "Profile before you ship. Then profile again." },
+  { title: "No black boxes", body: "If I depend on something, I want to have built a small one myself." },
 ];
 
 export function About() {
   return (
-    <section className="bg-white py-32 relative">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10">
-        {/* Section label */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <div className="w-12 h-px bg-brand-500" />
-          <p className="font-mono text-[11px] tracking-[0.3em] text-brand-500 uppercase">
-            01 — About
+    <Section id="about" number="05" title="I make interfaces that feel right.">
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div data-reveal className="max-w-xl space-y-5 text-[17px] leading-relaxed text-dim">
+          <p>
+            I&apos;ve spent five years writing frontend code, the kind where one missed transition makes the whole thing
+            feel cheap. The way a modal closes. The empty state that should never have been empty.
           </p>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-5xl font-black text-gray-900 leading-[1.1] max-w-3xl"
-        >
-          I make interfaces that{" "}
-          <span className="relative inline-block">
-            <span className="relative z-10">feel right.</span>
-            <motion.span
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute bottom-1 left-0 right-0 h-3 sm:h-4 bg-brand-200/80 origin-left -z-0"
-            />
-          </span>
-        </motion.h2>
-
-        {/* Story */}
-        <div className="grid md:grid-cols-2 gap-10 mt-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-5 text-gray-600 text-base leading-relaxed"
-          >
-            <p>
-              I&apos;ve spent five years writing frontend code — the kind where one
-              missed transition makes the whole thing feel cheap, and the right
-              one makes a product unforgettable.
-            </p>
-            <p>
-              I obsess about the small details. The way a modal closes. The
-              timing on a hover state. The empty state that should never have
-              been empty. The accessibility no one asked for but everyone
-              benefits from.
-            </p>
-            <p>
-              These days I&apos;m taking that craft into AI: a RAG playground built
-              from scratch, and Journey Agent, an assistant that shows visitors
-              around a site step by step instead of just telling them.
-            </p>
-          </motion.div>
-
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-6">
-            {STATS.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-                className="relative group"
-              >
-                <p className="text-4xl sm:text-5xl font-black text-gray-900 tabular-nums">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </p>
-                <p className="text-xs text-gray-500 mt-1.5 leading-snug">
-                  {s.label}
-                </p>
-                <div className="absolute -bottom-2 left-0 w-8 h-px bg-brand-500 transition-all duration-300 group-hover:w-full" />
-              </motion.div>
-            ))}
-          </div>
+          <p>
+            Then I got curious about what sits behind the interface. I built a RAG workspace to understand retrieval, an
+            agent that guides people around a website, and a terminal office for running coding agents side by side.
+          </p>
+          <p>I learn hard things by building a working version, then making it something other people can use.</p>
         </div>
+        <ul data-reveal className="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2">
+          {PRINCIPLES.map((p) => (
+            <li key={p.title}>
+              <h3 className="font-medium">{p.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-dim">{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }
