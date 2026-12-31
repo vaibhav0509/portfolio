@@ -1,31 +1,29 @@
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { Skills } from "@/components/Skills";
 import { Work } from "@/components/Work";
-import { EditorDemo } from "@/components/EditorDemo";
-import { Craft } from "@/components/Craft";
+import { Experience } from "@/components/Experience";
+import { Lab } from "@/components/Lab";
+import { Capabilities } from "@/components/Capabilities";
+import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { Spotlight } from "@/components/Spotlight";
-import { ScrollProgress } from "@/components/ScrollProgress";
-// import { Mascot } from "@/components/Mascot";
+import { SiteBehavior } from "@/components/SiteBehavior";
 
 export default function Home() {
   return (
     <>
-      <Spotlight />
-      <ScrollProgress />
-      {/* <Mascot /> */}
-      <main className="relative">
+      <SiteBehavior />
+      <Header />
+      <main>
         <Hero />
-        <About />
-        <Skills />
         <Work />
-        <EditorDemo />
-        <Craft />
+        <Experience />
+        <Lab />
+        <Capabilities />
+        <About />
         <Contact />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }

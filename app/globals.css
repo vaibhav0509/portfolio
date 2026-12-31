@@ -3,32 +3,65 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    color-scheme: dark;
+    /* Keeps tabbed-to elements clear of the fixed header; sections cancel it because their own padding does that. */
+    scroll-padding-top: 4.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  section[id] { scroll-margin-top: -4.5rem; }
+  /* The last section fills the screen above the footer, so links to it can land like any other. */
+  #contact { min-height: calc(100svh - 5rem); }
+  body { @apply bg-bg text-fg antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { @apply bg-accent text-white; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-glow; }
+  /* Headings receive focus after in-page navigation; they are not controls, so no ring. */
+  [tabindex="-1"]:focus { outline: none; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-6 md:px-12; }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-medium;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: scale(0.98); transition-duration: 90ms; }
+  .btn-primary { @apply bg-fg text-bg hover:bg-white; }
+  .btn-quiet { @apply border border-line text-fg hover:border-muted hover:bg-raised; }
+  .btn svg { transition: transform 180ms ease; }
+  .btn:hover .go-down { transform: translateY(3px); }
+  .btn:hover .go-out { transform: translate(2px, -2px); }
+  .link { @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-glow; }
+}
+
+/* Section entrance. The content is visible by default: SiteBehavior adds .pre only to what is still below the screen. */
+[data-reveal] {
+  transition: opacity 380ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+[data-reveal].pre { opacity: 0; transform: translateY(12px); }
+
+/* Hero: the one page-load sequence. The headline text itself is never hidden. */
+@keyframes select-in { from { opacity: 0; transform: scale(1.02); } }
+@keyframes cursor-in { from { opacity: 0; transform: translate(90px, 50px); } }
+.hero-select { animation: select-in 350ms 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.hero-cursor { animation: cursor-in 800ms 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+/* Journey Agent card: plays three times once seen, then rests on the finished step. */
+@keyframes ja-cursor { 0%, 5% { transform: translate(-150px, 90px); } 35%, 100% { transform: none; } }
+@keyframes ja-ring { 0%, 35% { box-shadow: 0 0 0 0 rgb(167 139 250 / 0); } 45%, 100% { box-shadow: 0 0 0 4px rgb(167 139 250 / 0.9); } }
+@keyframes ja-bubble { 0%, 42% { opacity: 0; transform: translateY(6px); } 52%, 100% { opacity: 1; transform: none; } }
+[data-seen] .ja-cursor { animation: ja-cursor 4.5s ease-in-out 3; }
+[data-seen] .ja-ring { animation: ja-ring 4.5s ease 3; }
+[data-seen] .ja-bubble { animation: ja-bubble 4.5s ease 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Fallback for when our scroll controller is not running (no JavaScript, or a Journey Agent walkthrough). */
   html { scroll-behavior: smooth; }
-  body {
-    @apply bg-white text-gray-900 antialiased;
-    cursor: default;
-  }
-  ::selection {
-    @apply bg-brand-500 text-white;
-  }
 }
-
-@layer utilities {
-  .text-balance { text-wrap: balance; }
-}
-
-/* Smooth font rendering */
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-/* Hide scrollbar on marquees */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

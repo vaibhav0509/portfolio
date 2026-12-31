@@ -9,6 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        bg: "#09090B",
+        panel: "#111113",
+        raised: "#18181B",
+        line: "#27272A",
+        fg: "#FAFAFA",
+        dim: "#A1A1AA",
+        muted: "#8E8E98", // #71717A is only 4.1:1 on bg, below WCAG AA for small text
+        accent: "#8B5CF6",
+        glow: "#A78BFA",
+        ok: "#4ADE80",
         brand: {
           50:  "#f0f4ff",
           100: "#e0e9ff",
